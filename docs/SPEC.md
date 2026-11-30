@@ -261,10 +261,12 @@ and Kotlin/Native have no reflection").
      parameter names, extension functions and properties, `@JvmInline value class` unboxing/handles, and
      pure-source `@Composable` functions with at most 6 defaulted parameters (B1). Because
      `pythonx-compose` depends only on that binder contract, the Python package itself needs no change for
-     Kotlin/Native. Status is `partial` because two host-side items remain in `python-multiplatform` #191
-     Phase B: binding klib `@Composable` functions with more than 6 defaulted parameters (`Button` 8,
-     `Text` 16, `TextField` 23; B3: owner decision 2026-11-19, consumer-side compiler plugin, in
-     progress) and running the 20 Compose `notebook-e2e` scenarios on a Kotlin/Native desktop target.
+     Kotlin/Native. Klib `@Composable` functions with more than 6 defaulted parameters (`Button` 8, `Text` 16,
+     `TextField` 23) bind through B3 (owner decision 2026-11-19, consumer-side compiler plugin), and
+     the Kotlin/Native notebook E2E (`notebook-native:macosArm64Test`) runs in `python-multiplatform`
+     CI (`desktop.yml` job "Notebook E2E", 21 tests, 21 passed in run 46334771810, 2026-11-30). Status is `partial`
+     because `python-multiplatform` #191 Phase B still has `linuxX64` (waits for the next fork
+     publish) and `mingwX64` (compiled only).
 - **Guide page.** `docs/guide/guide-runtimes.html` documents choosing between the three paths, with
   `uv`, `ppp` and `tcl` install examples and the host Gradle configuration for each path, checked by
   `tests/test_guide.py::TestGuide::test_runtime_paths_guide_page_covers_all_three_paths`.
@@ -457,7 +459,7 @@ reason. `pythonx` does none of this itself. Tests: `tests/test_app_root.py::TheL
 real `_new_state` through the binder's Python layer and `tests/fake_host.py`, whose `mutableStateOf`
 and `MutableState.value` rows are shaped after #38 (`KotlinSurface.kt`, `PythonxAdapter.kt`), not
 walked from a jar. It skips against a binder older than #38. That Compose observes a write and
-recomposes is not shown here. It is shown in python-multiplatform `ksp-fixtures/notebook-e2e` (#26, develop `844cf291`; 20 of 20 passed against this package's `develop` wheel on 2026-10-04, not run here, and no CI workflow runs it yet): `NotebookRootTest` declares the root, shares one state between the
+recomposes is not shown here. It is shown in python-multiplatform `ksp-fixtures/notebook-e2e` (#26, develop `844cf291`; 20 of 20 passed against this package's `develop` wheel on 2026-10-04, not run here; `python-multiplatform` CI runs it in `desktop.yml` job `notebook-e2e`): `NotebookRootTest` declares the root, shares one state between the
 notebook and the screen, and redeclares the root with `@app`, which reaches the screen within four
 frames with no update call; with `@app` stubbed out, or the host handed the root once, the screen
 does not change. The stub carries `app`,
@@ -477,7 +479,7 @@ toggle family, `TextField`, `Checkbox` and `Switch` are meant to be reached thro
   and was not re-run for this document.
 - `pythonx.compose.material3` re-exports `androidx.compose.material3` by the §3 rule, but the fake
   host binds no material3 declaration, so no test here exercises one.
-- The render proof per widget is in python-multiplatform `ksp-fixtures/notebook-e2e` (#26, develop `844cf291`; 20 of 20 passed against this package's `develop` wheel on 2026-10-04, not run here, and no CI workflow runs it yet): `NotebookPracticeTest` (13 tests) draws `Text`,
+- The render proof per widget is in python-multiplatform `ksp-fixtures/notebook-e2e` (#26, develop `844cf291`; 20 of 20 passed against this package's `develop` wheel on 2026-10-04, not run here; `python-multiplatform` CI runs it in `desktop.yml` job `notebook-e2e`): `NotebookPracticeTest` (13 tests) draws `Text`,
   `Button`, `Card`, `Icon`, `Column`, `Row` (with an `Arrangement` and an `Alignment.Horizontal`)
   and `Spacer` from the installed wheel, each pixel-equal to the same composables drawn from Kotlin.
 
@@ -561,7 +563,7 @@ Status `partial`: this is wired and tested against the fake host, whose rows are
 python-multiplatform `26485a02` (#73), not a walked jar (`tests/fake_host.py` says which fields). The
 proof that matters, typing a composing input-method sequence with no Python callback per keystroke
 and the field's text asserted afterwards, is python-multiplatform's E2E test (#26), judged over up to
-four frames. It passes there (`NotebookTextFieldTest`; python-multiplatform `ksp-fixtures/notebook-e2e` (#26, develop `844cf291`; 20 of 20 passed against this package's `develop` wheel on 2026-10-04, not run here, and no CI workflow runs it yet)): a Hangul sequence
+four frames. It passes there (`NotebookTextFieldTest`; python-multiplatform `ksp-fixtures/notebook-e2e` (#26, develop `844cf291`; 20 of 20 passed against this package's `develop` wheel on 2026-10-04, not run here; `python-multiplatform` CI runs it in `desktop.yml` job `notebook-e2e`)): a Hangul sequence
 keeps its composing range in Compose, no Python function starts while it types, and the notebook
 reads the committed text. Not exercised there: the AWT layer that decodes an `InputMethodEvent`,
 which needs a window. Not modelled here: a function-typed slot (`label`, `on_value_change`), which needs

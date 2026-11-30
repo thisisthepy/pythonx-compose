@@ -188,7 +188,7 @@ it is not a standalone desktop toolkit.
 | Colour schemes (`light_color_scheme`, `dark_color_scheme`) | ✅ implemented and tested: 48 Material 3 token defaults and `surface_tint = primary` through `ColorScheme`'s 48-argument constructor (#135) |
 | `remember_saveable` with the notebook's `getValue()` / `setValue()` | 🟡 partial: tested against a fake host; save and restore is python-multiplatform's test (#174) |
 | Coroutine scopes (`DefaultCoroutineScope`, `MainCoroutineScope`) | ✅ implemented and tested on top of `pythonx.concurrent` (#94) |
-| Desktop runtime paths ([Runtimes](https://thisisthepy.github.io/pythonx-compose/guide-runtimes.html), #110) | 🟡 partial: zero JVM/AWT tokens in `pythonx/`; verified across all 20 `UI.ipynb` scenarios on default Compose JVM and extended GraalVM native-image (no `libjvm`); Kotlin/Native desktop (`macosArm64`, `linuxX64`) supported in `:python-multiplatform` (#370), pending `:python-multiplatform-compose` K/N targets |
+| Desktop runtime paths ([Runtimes](https://thisisthepy.github.io/pythonx-compose/guide-runtimes.html), #110) | 🟡 partial: zero JVM/AWT tokens in `pythonx/`; verified across all 20 `UI.ipynb` scenarios on default Compose JVM and extended GraalVM native-image (no `libjvm`); Kotlin/Native desktop (`macosArm64`, `linuxX64`) supported in `:python-multiplatform` (#370) and `:python-multiplatform-compose` (#393); B3 and the K/N notebook E2E run in CI on `macosArm64` (21/21, python-multiplatform run 46334771810, 2026-11-30), `linuxX64` and `mingwX64` pending |
 
 The full list is on the guide's [Status page](https://thisisthepy.github.io/pythonx-compose/status.html).
 
