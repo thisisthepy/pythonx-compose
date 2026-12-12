@@ -264,9 +264,11 @@ and Kotlin/Native have no reflection").
      Kotlin/Native. Klib `@Composable` functions with more than 6 defaulted parameters (`Button` 8, `Text` 16,
      `TextField` 23) bind through B3 (owner decision 2026-11-19, consumer-side compiler plugin), and
      the Kotlin/Native notebook E2E (`notebook-native:macosArm64Test`) runs in `python-multiplatform`
-     CI (`desktop.yml` job "Notebook E2E", 21 tests, 21 passed in run 46334771810, 2026-11-30). Status is `partial`
-     because `python-multiplatform` #191 Phase B still has `linuxX64` (waits for the next fork
-     publish) and `mingwX64` (compiled only).
+     CI (`desktop.yml` job "Notebook E2E", 21 tests, 21 passed in run 46334771810, 2026-11-30), and
+     `notebook-native:linuxX64Test` in job "Notebook E2E on Kotlin/Native (Linux x86_64)" (20 tests,
+     20 passed in run 49032781844, 2026-12-13). Status is `partial` because `python-multiplatform` #191
+     still has `mingwX64` compiled only: the fork has not published its Windows window
+     (compose-multiplatform-core-extended #343).
 - **Guide page.** `docs/guide/guide-runtimes.html` documents choosing between the three paths, with
   `uv`, `ppp` and `tcl` install examples and the host Gradle configuration for each path, checked by
   `tests/test_guide.py::TestGuide::test_runtime_paths_guide_page_covers_all_three_paths`.
