@@ -311,3 +311,15 @@ worktree so a test can see it. Read it in place.
   --prerelease allow pythonx-compose`, `ppp core add "pythonx-compose==0.1.0a2"`, `tcl install
   pythonx-compose`, `uv run ...`. No `pip` examples. The published 0.1.0a1 Release notes are a
   record and stay as they are.
+
+## 18. No upstream code in the repository
+
+(Owner directive, 2026-12-12.)
+
+- Do not copy another project's source into this repository. No vendoring.
+- The one exception is code we have to patch. Keep only the part that is patched, never a whole
+  tree, and record the reason beside it: the owner's instruction, quoted, or why the patch is needed.
+- Outside code is used as a package or a binary dependency: pip, Maven or Gradle, crates.io, or a
+  prebuilt distribution.
+- When vendoring looks necessary, raise it with the team leader as "Decision needed" before
+  implementing anything.
