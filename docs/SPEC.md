@@ -85,12 +85,13 @@ and the name the interpreter resolves cannot drift.
 - **What is generated.** `pythonx/compose/**/__init__.pyi` for every module in `pythonx-map.toml`,
   beside its `__init__.py`, and an empty `pythonx/compose/py.typed`. The stubs are committed;
   regenerating them from the same input produces no diff.
-- **From what.** python-multiplatform's Kotlin-named stubs for Compose 1.11.1-ext.4 (python-multiplatform
-  #408/#410, commit `b6baf357`, replacing the 1.11.1-ext.2 stubs from workflow run 42402779166 /
-  commit `9507e6dd` in #130 and #148): `org.thisisthepy.compose.*:1.11.1-ext.4` and
-  `org.thisisthepy.compose.designsystem:designsystem*:1.11.1-ext.4` libraries, and `org.thisisthepy.compose:1.11.1-ext.3`
-  Gradle plugin from Maven Central, with `mavenCentral()` in `pluginManagement`, alongside
-  `org.thisisthepy.compose.androidx.*:1.11.1-ext.4` for apps using lifecycle or navigation, and
+- **From what.** python-multiplatform's Kotlin-named stubs for Compose 1.13.0-rc01-ext.2 (#167: python-multiplatform
+  commit `eb602f4c`, its `:python-multiplatform-compose:fixtures:compose:generatePythonStubs` run locally, no
+  workflow run; replacing the 1.11.1-ext.4 stubs of commit `b6baf357` and, before them, the 1.11.1-ext.2 stubs from
+  workflow run 42402779166 / commit `9507e6dd` in #130 and #148): `org.thisisthepy.compose.*:1.13.0-rc01-ext.2` and
+  `org.thisisthepy.compose.designsystem:designsystem*:1.13.0-rc01-ext.2` libraries and the `org.thisisthepy.compose:1.13.0-rc01-ext.2`
+  Gradle plugin, which are not on Maven Central yet (python-multiplatform builds the plugin into `mavenLocal`), alongside
+  `org.thisisthepy.compose.androidx.*` for apps using lifecycle or navigation, and
   `org.jetbrains.compose.material:material-icons-core:1.7.3` kept upstream (#132, #54), one `androidx/compose/.../__init__.pyi`
   or `org/thisisthepy/compose/.../__init__.pyi` per Kotlin package. Since `8acb3475` (#125) they carry member functions of classes and interfaces as
   methods (python-multiplatform #215), a type whose name a same-named factory function takes as the
