@@ -337,23 +337,27 @@ class TheStubsTypeCheck(unittest.TestCase):
             from pythonx.compose.layout import fillMaxWidth
         """, "fillMaxWidth", "[attr-defined]")
 
-    def test_compose_extended_1_11_1_ext_2_surface_type_checks(self):
-        """Issues #127, #130: stubs generated from `org.thisisthepy.compose.*:1.11.1-ext.2` carry the fork's
-        Material 3 1.11.0-alpha07 declarations (`ButtonGroup`, `MaterialTheme(motion_scheme=...)`) and
-        type `BoxWithConstraintsScope.constraints` as `_Constraints`."""
+    def test_compose_extended_1_13_0_rc01_ext_2_surface_type_checks(self):
+        """Issues #127, #130, #167: stubs generated from `org.thisisthepy.compose.*:1.13.0-rc01-ext.2` carry the
+        fork's Material 3 declarations (`ButtonGroup` with its `overflow_indicator`,
+        `MaterialTheme(motion_scheme=...)`) and type `BoxWithConstraintsScope.constraints` as `_Constraints`.
+        `MaterialTheme.LocalMotionScheme` of 1.11.1-ext.2 is not in this version's stubs."""
         self.assertPasses("""
             from pythonx.compose.layout import BoxWithConstraintsScope
             from pythonx.compose.material3 import ButtonGroup, MaterialTheme, MotionScheme
-            from pythonx.compose.runtime import CompositionLocal
             from pythonx.compose.ui.unit import Constraints
 
             def check(scope: BoxWithConstraintsScope, motion: MotionScheme) -> int:
                 c = Constraints(min_width=0, max_width=100)
-                loc: CompositionLocal = MaterialTheme.LocalMotionScheme
                 MaterialTheme(motion_scheme=motion, content=lambda: None)
-                ButtonGroup(content=lambda group_scope: None)
+                ButtonGroup(overflow_indicator=lambda menu_state: None, content=lambda group_scope: None)
                 return scope.constraints.max_width + c.max_width
         """)
+        self.assertFails("""
+            from pythonx.compose.material3 import MaterialTheme
+
+            MaterialTheme.LocalMotionScheme
+        """, "LocalMotionScheme", "[attr-defined]")
 
     def test_default_and_main_coroutine_scopes_type_check(self):
         """Issue #94: `DefaultCoroutineScope` and `MainCoroutineScope` import from `pythonx.compose.runtime`."""
@@ -396,7 +400,7 @@ class TheStubsTypeCheck(unittest.TestCase):
         """Issue #54: `pythonx.compose.material3` merges `org.thisisthepy.compose.material3`
         (`Material3DesignSystem`, `material_design_system`, `MaterialButton`) in front of
         `androidx.compose.material3`, and the other design systems (`designsystem`, `breeze`,
-        `cupertino`, `deepin`, `fluent`, `gnome`, `liquidglass`) carry their `1.11.1-ext.4` stubs."""
+        `cupertino`, `deepin`, `fluent`, `gnome`, `liquidglass`) carry their `1.13.0-rc01-ext.2` stubs."""
         self.assertPasses("""
             from pythonx.compose.breeze import BreezeDesignSystem
             from pythonx.compose.cupertino import CupertinoDesignSystem, CupertinoSurface

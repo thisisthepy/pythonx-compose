@@ -160,9 +160,9 @@ from a sibling [python-multiplatform](https://github.com/thisisthepy/python-mult
 
 Distributed as the pip package **`pythonx-compose`** (Python 3.11 or later), providing the import
 package `pythonx.compose`, with the manifest inside the wheel, and typed: `.pyi` stubs generated from
-real Compose 1.11.1-ext.4 (`org.thisisthepy.compose.*:1.11.1-ext.4` and
-`org.thisisthepy.compose.designsystem:designsystem*:1.11.1-ext.4` libraries, Gradle plugin
-`org.thisisthepy.compose:1.11.1-ext.3` on Maven Central) and `py.typed` ship with it. It runs inside
+real Compose 1.13.0-rc01-ext.2 (`org.thisisthepy.compose.*:1.13.0-rc01-ext.2` and
+`org.thisisthepy.compose.designsystem:designsystem*:1.13.0-rc01-ext.2` libraries, Gradle plugin
+`org.thisisthepy.compose:1.13.0-rc01-ext.2`; this version is not on Maven Central yet) and `py.typed` ship with it. It runs inside
 an app that embeds CPython through [python-multiplatform](https://github.com/thisisthepy/python-multiplatform);
 it is not a standalone desktop toolkit.
 
@@ -179,8 +179,8 @@ it is not a standalone desktop toolkit.
 | The empty `Modifier` | ✅ implemented and tested: `Modifier.padding(16)` and `Card(modifier=Modifier)` from the class evaluate `Modifier.Companion` through `register_empty(Modifier, lambda: Modifier.Companion)` (#134, #138) |
 | `Alignment` / `Arrangement` | ✅ implemented and tested: `Alignment.Center`, `Arrangement.spaced_by(8)`, and grouped `Alignment.Horizontal.End` beside `Alignment.End` |
 | Material 3 widgets (`Text`, `Button`, `Card`, `TextField`, …) | 🟡 partial: re-exported by rule; render proofs per widget pending (#9) |
-| Layered `material3` and the fork's design systems (`designsystem`, `breeze`, `cupertino`, `deepin`, `fluent`, `gnome`, `liquidglass`) | ✅ implemented and tested: `1.11.1-ext.4` stubs, surface snapshots and regression guard (#54, #152) |
-| Type stubs (`.pyi`) from real Compose 1.11.1-ext.4, `py.typed` | ✅ implemented and checked with mypy; many types are still `Any` (#12, #54) |
+| Layered `material3` and the fork's design systems (`designsystem`, `breeze`, `cupertino`, `deepin`, `fluent`, `gnome`, `liquidglass`) | ✅ implemented and tested: `1.13.0-rc01-ext.2` stubs, surface snapshots and regression guard (#54, #152) |
+| Type stubs (`.pyi`) from real Compose 1.13.0-rc01-ext.2, `py.typed` | ✅ implemented and checked with mypy; many types are still `Any` (#12, #54) |
 | Distribution (`pythonx-compose`) | 🟡 partial: the wheel carries the manifest, the re-export rule, the stubs and `py.typed` |
 | Declared app root (`@app`), no update call; state through Kotlin's `mutable_state_of` | 🟡 partial: binder path tested against a fake host shaped after python-multiplatform #38; against real Compose, python-multiplatform's notebook E2E passes (#11, #19); numbers and strings round-trip |
 | `TextField(state=...)` with `TextFieldState` (`pythonx.compose.foundation.text.input`) | 🟡 partial: tested against a fake host shaped after python-multiplatform #73; the input-method (IME) composing proof is python-multiplatform E2E #26 (#10) |
@@ -188,7 +188,7 @@ it is not a standalone desktop toolkit.
 | Colour schemes (`light_color_scheme`, `dark_color_scheme`) | ✅ implemented and tested: 48 Material 3 token defaults and `surface_tint = primary` through `ColorScheme`'s 48-argument constructor (#135) |
 | `remember_saveable` with the notebook's `getValue()` / `setValue()` | 🟡 partial: tested against a fake host; save and restore is python-multiplatform's test (#174) |
 | Coroutine scopes (`DefaultCoroutineScope`, `MainCoroutineScope`) | ✅ implemented and tested on top of `pythonx.concurrent` (#94) |
-| Desktop runtime paths ([Runtimes](https://thisisthepy.github.io/pythonx-compose/guide-runtimes.html), #110) | 🟡 partial: zero JVM/AWT tokens in `pythonx/`; verified across all 20 `UI.ipynb` scenarios on default Compose JVM and extended GraalVM native-image (no `libjvm`); Kotlin/Native desktop (`macosArm64`, `linuxX64`) supported in `:python-multiplatform` (#370), pending `:python-multiplatform-compose` K/N targets |
+| Desktop runtime paths ([Runtimes](https://thisisthepy.github.io/pythonx-compose/guide-runtimes.html), #110) | 🟡 partial: zero JVM/AWT tokens in `pythonx/`; verified across all 20 `UI.ipynb` scenarios on default Compose JVM and extended GraalVM native-image (no `libjvm`); Kotlin/Native desktop (`macosArm64`, `linuxX64`) supported in `:python-multiplatform` (#370) and `:python-multiplatform-compose` (#393); B3 and the K/N notebook E2E run in CI on `macosArm64` (21/21, python-multiplatform run 46334771810, 2026-11-30) and on `linuxX64` (20/20, python-multiplatform run 49032781844, 2026-12-13), `mingwX64` pending (compiled only, waits for the fork's Windows window, compose-multiplatform-core-extended #343) |
 
 The full list is on the guide's [Status page](https://thisisthepy.github.io/pythonx-compose/status.html).
 
