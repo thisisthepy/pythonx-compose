@@ -1,186 +1,458 @@
 # Public surface of pythonx.compose.designsystem, recorded by scripts/surface.py from its committed stub.
-BadgeStyle.container(self) -> _t.Any
-BadgeStyle.content(self) -> _t.Any
 BadgeStyle.dot_size(self) -> float
+BadgeStyle.gap(self) -> float
 BadgeStyle.height(self) -> float
 BadgeStyle.horizontal_padding(self) -> float
 BadgeStyle.label(self, count) -> str
 BadgeStyle.label_size(self) -> _t.Any
+BadgeStyle.label_weight(self) -> _t.Any
+BadgeStyle.offset_x(self) -> float
+BadgeStyle.offset_y(self) -> float
 BadgeStyle.placement(self) -> BadgePlacement
-BadgeStyle.ring(self) -> _t.Any | None
+BadgeStyle.ring(self) -> _t.Any
 BadgeStyle.ring_width(self) -> float
-BadgeStyle.shape(self) -> ShapeRole
-ButtonStyle.border(self) -> _t.Any | None
+BadgeStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+ButtonStyle.border_color(self) -> _t.Any
 ButtonStyle.border_width(self) -> float
 ButtonStyle.container(self) -> _t.Any
 ButtonStyle.content(self) -> _t.Any
-ButtonStyle.pressed_border(self) -> _t.Any | None
+ButtonStyle.disabled_alpha(self) -> float
+ButtonStyle.horizontal_padding(self) -> float
+ButtonStyle.min_height(self) -> float
+ButtonStyle.pressed_border_color(self) -> _t.Any
 ButtonStyle.pressed_container(self) -> _t.Any
-ButtonStyle.pressed_content(self) -> _t.Any
-ButtonStyle.ripple(self) -> bool
-ButtonStyle.shape(self) -> ShapeRole
+ButtonStyle.pressed_content_alpha(self) -> float
+ButtonStyle.pressed_elevation(self) -> float
+ButtonStyle.rest_elevation(self) -> float
+ButtonStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+ButtonStyle.top_highlight(self) -> _t.Any | None
+ButtonStyle.type_role(self) -> TypeRole
+ButtonStyle.vertical_padding(self) -> float
+CaptionStyle.button_height(self) -> float
+CaptionStyle.button_width(self) -> float
+CaptionStyle.close_container(self) -> _t.Any
+CaptionStyle.close_hover(self) -> _t.Any
+CaptionStyle.close_hover_glyph(self) -> _t.Any
+CaptionStyle.close_pressed(self) -> _t.Any
+CaptionStyle.edge_padding(self) -> float
+CaptionStyle.glyph(self) -> _t.Any
+CaptionStyle.glyph_at_rest(self) -> bool
+CaptionStyle.glyph_stroke(self) -> float
+CaptionStyle.height(self) -> float
+CaptionStyle.hover(self) -> _t.Any
+CaptionStyle.maximise_container(self) -> _t.Any
+CaptionStyle.minimise_container(self) -> _t.Any
+CaptionStyle.pressed(self) -> _t.Any
+CaptionStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+CaptionStyle.side(self) -> CaptionSide
+CaptionStyle.spacing(self) -> float
+CaptionStyle.title_alignment(self) -> CaptionTitleAlignment
+CaptionStyle.title_placement(self) -> CaptionTitlePlacement
+ChipStyle.border_color(self) -> _t.Any
+ChipStyle.border_width(self) -> float
+ChipStyle.container(self) -> _t.Any
+ChipStyle.content(self) -> _t.Any
+ChipStyle.disabled_alpha(self) -> float
+ChipStyle.height(self) -> float
+ChipStyle.horizontal_padding(self) -> float
+ChipStyle.icon_gap(self) -> float
+ChipStyle.leading_check(self) -> bool
+ChipStyle.pressed_alpha(self) -> float
+ChipStyle.selected_border_color(self) -> _t.Any
+ChipStyle.selected_container(self) -> _t.Any
+ChipStyle.selected_content(self) -> _t.Any
+ChipStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+ChipStyle.type_role(self) -> TypeRole
 CodeEditorStyle.container(self) -> _t.Any
 CodeEditorStyle.current_line(self) -> _t.Any
 CodeEditorStyle.current_line_border(self) -> _t.Any
 CodeEditorStyle.current_line_number(self) -> _t.Any
-CodeEditorStyle.error_color(self) -> _t.Any
+CodeEditorStyle.cursor(self) -> _t.Any
 CodeEditorStyle.ghost_text_alpha(self) -> float
 CodeEditorStyle.gutter(self) -> _t.Any
 CodeEditorStyle.gutter_divider(self) -> _t.Any
-CodeEditorStyle.hint_color(self) -> _t.Any
+CodeEditorStyle.gutter_divider_width(self) -> float
+CodeEditorStyle.gutter_padding(self) -> float
 CodeEditorStyle.hint_underline(self) -> UnderlineShape
-CodeEditorStyle.information_color(self) -> _t.Any
+CodeEditorStyle.hover_delay_millis(self) -> int
+CodeEditorStyle.lens(self) -> _t.Any
 CodeEditorStyle.line_number(self) -> _t.Any
+CodeEditorStyle.selection(self) -> _t.Any
 CodeEditorStyle.tab_width(self) -> int
 CodeEditorStyle.text(self) -> _t.Any
+CodeEditorStyle.text_inset(self) -> float
 CodeEditorStyle.underline(self) -> UnderlineShape
+CodeEditorStyle.underline_color(self, severity, named, theme) -> _t.Any
+CodeEditorStyle.underline_shape(self, severity) -> UnderlineShape
 CodeEditorStyle.underline_width(self) -> float
-CodeEditorStyle.warning_color(self) -> _t.Any
-ControlStyle.border(self) -> _t.Any | None
-ControlStyle.border_width(self) -> float
-ControlStyle.container(self) -> _t.Any
-ControlStyle.container_selected(self) -> _t.Any
-ControlStyle.disabled_alpha(self) -> float
-ControlStyle.indicator(self) -> _t.Any
-ControlStyle.indicator_selected(self) -> _t.Any
-ControlStyle.ripple(self) -> bool
-ControlStyle.shape(self) -> ShapeRole
-ControlStyle.size(self) -> float
-ControlStyle.thumb_size(self) -> float
-ControlStyle.track_height(self) -> float
-DesignSystem.badge(self) -> BadgeStyle
-DesignSystem.button(self, variant) -> ButtonStyle
-DesignSystem.code_editor(self) -> CodeEditorStyle
+ComponentRules.action_key_shape(self, theme) -> pythonx.compose.ui.graphics.Shape
+ComponentRules.badge(self, theme) -> BadgeStyle
+ComponentRules.button(self, variant, theme) -> ButtonStyle
+ComponentRules.caption(self, theme, title_bar=...) -> CaptionStyle
+ComponentRules.chip(self, theme) -> ChipStyle
+ComponentRules.code_editor(self, theme) -> CodeEditorStyle
+ComponentRules.color(self, role, dark, width_class) -> _t.Any | None
+ComponentRules.container(self, role, theme) -> ContainerStyle
+ComponentRules.control_widgets(self) -> ControlWidgets
+ComponentRules.controls(self, theme) -> ControlsStyle
+ComponentRules.elevation(self, modifier, elevation, shape, theme, tinted=...) -> pythonx.compose.ui.Modifier
+ComponentRules.field(self, theme) -> FieldStyle
+ComponentRules.floating_action(self, width_class, theme) -> FloatingActionStyle
+ComponentRules.icon(self, role, theme) -> IconStyle
+ComponentRules.material(self, role, theme) -> SurfaceMaterial
+ComponentRules.menu_entry(self, base, theme) -> ButtonStyle
+ComponentRules.message(self, theme) -> MessageStyle
+ComponentRules.motion(self) -> Motion
+ComponentRules.navigation(self, width_class, theme) -> NavigationStyle
+ComponentRules.overlay_motion(self, kind, theme) -> OverlayMotion
+ComponentRules.pickers(self) -> PickerRules
+ComponentRules.press(self, theme) -> PressLook
+ComponentRules.scroll(self, theme) -> ScrollStyle
+ComponentRules.sheet(self, width_class, theme) -> SheetStyle
+ComponentRules.split_pane(self, width_class, theme) -> SplitPaneStyle
+ComponentRules.tabs(self, theme) -> TabsStyle
+ContainerStyle.border_color(self) -> _t.Any
+ContainerStyle.border_width(self) -> float
+ContainerStyle.container(self) -> _t.Any
+ContainerStyle.content(self) -> _t.Any
+ContainerStyle.elevation(self) -> float
+ContainerStyle.floating_inset(self) -> _t.Any | None
+ContainerStyle.floats(self) -> bool
+ContainerStyle.horizontal_padding(self) -> float
+ContainerStyle.material(self) -> SurfaceMaterial | None
+ContainerStyle.scrim(self) -> _t.Any
+ContainerStyle.separator(self) -> _t.Any | None
+ContainerStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+ContainerStyle.type_role(self) -> TypeRole
+ContainerStyle.vertical_padding(self) -> float
+ControlLook.active_track(self) -> _t.Any | None
+ControlLook.applies_to(self, role) -> bool
+ControlLook.check(self) -> _t.Any | None
+ControlLook.container(self) -> _t.Any | None
+ControlLook.height(self) -> _t.Any | None
+ControlLook.mixed_bar(self) -> MixedBar | None
+ControlLook.outline(self) -> _t.Any | None
+ControlLook.outline_width(self) -> _t.Any | None
+ControlLook.shape(self) -> pythonx.compose.ui.graphics.Shape | None
+ControlLook.thumb(self) -> _t.Any | None
+ControlLook.thumb_elevation(self) -> _t.Any | None
+ControlLook.thumb_size(self) -> _t.Any | None
+ControlLook.track(self) -> _t.Any | None
+ControlLook.track_border(self) -> _t.Any | None
+ControlLook.track_border_width(self) -> _t.Any | None
+ControlLook.width(self) -> _t.Any | None
+ControlsStyle.checkbox(self) -> ToggleStyle
+ControlsStyle.divider(self) -> DividerStyle
+ControlsStyle.progress(self) -> ProgressStyle
+ControlsStyle.radio_button(self) -> ToggleStyle
+ControlsStyle.slider(self) -> SliderStyle
+ControlsStyle.switch(self) -> ToggleStyle
+ControlsStyle.toggle(self, role) -> ToggleStyle
+DEFAULT_WHEEL_ROW_HEIGHT: float
 DesignSystem.color(self, role) -> _t.Any
-DesignSystem.control(self, kind) -> ControlStyle
-DesignSystem.divider(self) -> DividerStyle
-DesignSystem.elevation(self, elevation, base) -> ElevationStyle
-DesignSystem.field(self) -> FieldStyle
-DesignSystem.icons(self) -> IconStyle
 DesignSystem.id(self) -> DesignSystemId
 DesignSystem.is_dark(self) -> bool
-DesignSystem.material(self, role) -> SurfaceMaterial
-DesignSystem.motion(self) -> Motion
-DesignSystem.navigation(self, kind) -> NavigationStyle
-DesignSystem.overlay(self, kind) -> OverlayStyle
-DesignSystem.picker(self, kind) -> PickerStyle
-DesignSystem.progress(self, circular) -> ProgressStyle
-DesignSystem.scroll(self) -> ScrollStyle
+DesignSystem.rules(self) -> ComponentRules
 DesignSystem.shape(self, role) -> pythonx.compose.ui.graphics.Shape
 DesignSystem.space(self, role) -> float
-DesignSystem.split_pane(self, width) -> SplitPaneStyle
 DesignSystem.type(self, role) -> pythonx.compose.ui.text.TextStyle
+DesignTheme.color(self, role) -> _t.Any
+DesignTheme.dark(self) -> bool
+DesignTheme.platform(self) -> HostPlatform
+DesignTheme.rules(self) -> ComponentRules
+DesignTheme.shape(self, role) -> pythonx.compose.ui.graphics.Shape
+DesignTheme.space(self, role) -> float
+DesignTheme.text_style(self, role) -> pythonx.compose.ui.text.TextStyle
+DesignTheme.width_class(self) -> WidthClass
+DesignTheme.window_backdrop(self) -> bool
 DividerStyle.color(self) -> _t.Any
 DividerStyle.inset(self) -> float
 DividerStyle.thickness(self) -> float
-ElevationStyle.shadow_color(self) -> _t.Any
-ElevationStyle.shadow_elevation(self) -> float
-ElevationStyle.stroke_top(self) -> _t.Any | None
-ElevationStyle.surface(self) -> _t.Any
-FieldStyle.border(self) -> _t.Any | None
-FieldStyle.border_focused(self) -> _t.Any | None
+DrawnControlWidgets.Divider(vertical, modifier, theme) -> None
+DrawnControlWidgets.ProgressIndicator(determinate, value, circular, modifier, theme, diameter, color, track_color) -> None
+DrawnControlWidgets.Slider(value, range, steps, enabled, named, on_change, modifier, theme, look) -> None
+DrawnControlWidgets.Toggle(role, checked, enabled, on_change, modifier, theme, look, indeterminate) -> None
+FieldStyle.border(self) -> _t.Any
+FieldStyle.border_focused(self) -> _t.Any
 FieldStyle.border_width(self) -> float
 FieldStyle.border_width_focused(self) -> float
 FieldStyle.container(self) -> _t.Any
 FieldStyle.container_focused(self) -> _t.Any
-FieldStyle.content(self) -> _t.Any
-FieldStyle.content_padding(self) -> SpaceRole
+FieldStyle.container_on_glass(self) -> _t.Any | None
 FieldStyle.cursor(self) -> _t.Any
-FieldStyle.placeholder(self) -> _t.Any
-FieldStyle.shape(self) -> ShapeRole
-FieldStyle.underline(self) -> bool
-IconStyle.filled(self) -> bool
+FieldStyle.for_height: _t.ClassVar[_FieldStyle_forHeight]
+FieldStyle.horizontal_padding(self) -> float
+FieldStyle.min_height(self) -> float
+FieldStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+FieldStyle.underline(self) -> FieldUnderline | None
+FieldStyle.vertical_padding(self) -> float
+FieldUnderline.color(self) -> _t.Any
+FieldUnderline.focused_color(self) -> _t.Any
+FieldUnderline.focused_width(self) -> float
+FieldUnderline.width(self) -> float
+FloatingActionStyle.border_color(self) -> _t.Any
+FloatingActionStyle.border_width(self) -> float
+FloatingActionStyle.container(self) -> _t.Any
+FloatingActionStyle.content(self) -> _t.Any
+FloatingActionStyle.elevation(self) -> float
+FloatingActionStyle.form(self) -> FloatingActionForm
+FloatingActionStyle.horizontal_padding(self) -> float
+FloatingActionStyle.inset(self) -> float
+FloatingActionStyle.placement(self) -> FloatingActionPlacement
+FloatingActionStyle.pressed_alpha(self) -> float
+FloatingActionStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+FloatingActionStyle.size(self) -> float
+FloatingActionStyle.type_role(self) -> TypeRole
+HitArea.height(self) -> int
+HitArea.in_drawn_box(self, position) -> int
+HitArea.is_on_drawn_box(self, position) -> bool
+HitArea.left(self) -> int
+HitArea.top(self) -> int
+HitArea.width(self) -> int
+IconStyle.cap(self) -> _t.Any
+IconStyle.corner(self) -> float
+IconStyle.join(self) -> _t.Any
 IconStyle.size(self) -> float
 IconStyle.stroke_width(self) -> float
-LocalDesignSystem: pythonx.compose.runtime.ProvidableCompositionLocal
+LocalDesignTheme: pythonx.compose.runtime.ProvidableCompositionLocal
+MessagePlacement.at_top(self) -> bool
+MessageStyle.action_content(self) -> _t.Any
+MessageStyle.border_color(self) -> _t.Any
+MessageStyle.border_width(self) -> float
+MessageStyle.container(self) -> _t.Any
+MessageStyle.content(self) -> _t.Any
+MessageStyle.elevation(self) -> float
+MessageStyle.horizontal_padding(self) -> float
+MessageStyle.inset(self) -> float
+MessageStyle.long_millis(self) -> int
+MessageStyle.placement(self) -> MessagePlacement
+MessageStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+MessageStyle.short_millis(self) -> int
+MessageStyle.type_role(self) -> TypeRole
+MessageStyle.vertical_padding(self) -> float
+MixedBar.inset(self) -> float
+MixedBar.radius(self) -> float
+MixedBar.thickness(self) -> float
 Motion.easing(self) -> _t.Any
+Motion.emphasized_easing(self) -> _t.Any
+Motion.emphasized_millis(self) -> int
+Motion.millis(self, role) -> int
 Motion.press_millis(self) -> int
+Motion.quick_millis(self) -> int
 Motion.release_millis(self) -> int
+Motion.slow_millis(self) -> int
+Motion.spec(self, role) -> _t.Any
+Motion.standard_millis(self) -> int
+Motion.tooltip_delay_millis(self) -> int
+NavigationStyle.bar_height(self) -> float
+NavigationStyle.carries_caption(self) -> bool
+NavigationStyle.container(self) -> _t.Any
 NavigationStyle.content(self) -> _t.Any
-NavigationStyle.content_selected(self) -> _t.Any
-NavigationStyle.elevation_on_scroll(self) -> float
-NavigationStyle.height(self) -> float
-NavigationStyle.indicator(self) -> TabIndicator
-NavigationStyle.indicator_thickness(self) -> float
-NavigationStyle.surface(self) -> _t.Any
-NavigationStyle.title_alignment(self) -> TitleAlignment
-OverlayStyle.elevation(self) -> float
-OverlayStyle.enter_millis(self) -> int
-OverlayStyle.exit_millis(self) -> int
-OverlayStyle.padding(self) -> SpaceRole
-OverlayStyle.presentation(self) -> OverlayPresentation
-OverlayStyle.scrim(self) -> _t.Any | None
-OverlayStyle.shape(self) -> ShapeRole
-OverlayStyle.surface(self) -> _t.Any
-PickerStyle.elevation(self) -> float
-PickerStyle.item_extent(self) -> float
-PickerStyle.presentation(self) -> PickerPresentation
-PickerStyle.shape(self) -> ShapeRole
-PickerStyle.surface(self) -> _t.Any
-PickerStyle.visible_items(self) -> int
-ProgressStyle.indeterminate_period_millis(self) -> int
+NavigationStyle.count_content(self) -> _t.Any
+NavigationStyle.destination_gap(self) -> _t.Any | None
+NavigationStyle.destination_height(self) -> _t.Any | None
+NavigationStyle.destination_inset(self) -> _t.Any | None
+NavigationStyle.destination_weight(self) -> _t.Any | None
+NavigationStyle.drawer_width(self) -> float
+NavigationStyle.floating(self) -> bool
+NavigationStyle.floating_inset(self) -> float
+NavigationStyle.heading_content(self) -> _t.Any | None
+NavigationStyle.indicator(self) -> _t.Any
+NavigationStyle.indicator_extent(self) -> NavigationExtent
+NavigationStyle.indicator_kind(self) -> NavigationIndicator
+NavigationStyle.indicator_shape(self) -> pythonx.compose.ui.graphics.Shape
+NavigationStyle.item_padding(self) -> float
+NavigationStyle.item_spacing(self) -> float
+NavigationStyle.label_in_rail(self) -> bool
+NavigationStyle.page_behind_strip(self) -> bool
+NavigationStyle.page_corner_glow(self) -> _t.Any | None
+NavigationStyle.page_gradient_end(self) -> _t.Any | None
+NavigationStyle.page_gradient_hold(self) -> float
+NavigationStyle.page_gradient_start(self) -> _t.Any | None
+NavigationStyle.presentation(self) -> NavigationPresentation
+NavigationStyle.rail_width(self) -> float
+NavigationStyle.selected_content(self) -> _t.Any
+NavigationStyle.selected_count_content(self) -> _t.Any
+NavigationStyle.separator(self) -> _t.Any | None
+NavigationStyle.strip_material(self) -> SurfaceMaterial | None
+NavigationStyle.strip_padding(self) -> _t.Any | None
+NavigationStyle.strip_shape(self) -> pythonx.compose.ui.graphics.Shape
+NavigationStyle.type_role(self) -> TypeRole
+OverlayMotion.enter_role(self) -> MotionRole
+OverlayMotion.enter_scale(self) -> float
+OverlayMotion.exit_role(self) -> MotionRole
+OverlayMotion.exit_scale(self) -> float
+OverlayMotion.slides(self) -> bool
+PLAIN_CAPTION: float
+PickerRules.choice(self) -> ChoicePresentation
+PickerRules.date(self) -> DatePresentation
+PickerRules.time(self) -> TimePresentation
+PickerRules.wheel_row_height(self) -> float
+ProgressStyle.diameter(self) -> float
 ProgressStyle.indicator(self) -> _t.Any
+ProgressStyle.period_millis(self) -> int
 ProgressStyle.rounded(self) -> bool
-ProgressStyle.size(self) -> float
 ProgressStyle.thickness(self) -> float
 ProgressStyle.track(self) -> _t.Any
-ScrollStyle.overscroll(self) -> OverscrollBehaviour
+SHEET_HANDLE_ALPHA: float
+SHEET_LARGE_DETENT_MARGIN: float
 ScrollStyle.persistent_scrollbar(self) -> bool
 ScrollStyle.scrollbar_color(self) -> _t.Any
 ScrollStyle.scrollbar_thickness(self) -> float
-SplitHandleStyle.color(self) -> _t.Any
-SplitHandleStyle.length(self) -> float
-SplitHandleStyle.shape(self) -> ShapeRole
-SplitHandleStyle.thickness(self) -> float
+SheetStyle.border_color(self) -> _t.Any
+SheetStyle.border_width(self) -> float
+SheetStyle.container(self) -> _t.Any
+SheetStyle.content(self) -> _t.Any
+SheetStyle.edge(self) -> SheetEdge
+SheetStyle.elevation(self) -> float
+SheetStyle.handle(self) -> _t.Any | None
+SheetStyle.handle_gap(self) -> _t.Any | None
+SheetStyle.height_fraction(self) -> float
+SheetStyle.large_detent_margin(self) -> float
+SheetStyle.padding(self) -> float
+SheetStyle.scrim(self) -> _t.Any
+SheetStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+SheetStyle.width_fraction(self) -> float
+SliderStyle.active_track(self) -> _t.Any
+SliderStyle.thumb(self) -> _t.Any
+SliderStyle.thumb_border(self) -> _t.Any
+SliderStyle.thumb_border_width(self) -> float
+SliderStyle.thumb_size(self) -> float
+SliderStyle.tick(self) -> _t.Any | None
+SliderStyle.track(self) -> _t.Any
+SliderStyle.track_height(self) -> float
+SplitHandle.color(self) -> _t.Any
+SplitHandle.length(self) -> float
+SplitHandle.shape(self) -> pythonx.compose.ui.graphics.Shape
+SplitHandle.thickness(self) -> float
+SplitPaneStyle.back_button(self) -> bool
 SplitPaneStyle.body_min_width(self) -> float
 SplitPaneStyle.collapse_distance(self) -> float
 SplitPaneStyle.default_width(self) -> float
+SplitPaneStyle.edge_swipe_back(self) -> bool
+SplitPaneStyle.focus_ring(self) -> _t.Any
 SplitPaneStyle.grab_width(self) -> float
-SplitPaneStyle.handle(self) -> SplitHandleStyle | None
+SplitPaneStyle.handle(self) -> SplitHandle | None
 SplitPaneStyle.key_step(self) -> float
 SplitPaneStyle.line_color(self) -> _t.Any
 SplitPaneStyle.line_width(self) -> float
 SplitPaneStyle.max_width(self) -> float
 SplitPaneStyle.min_width(self) -> float
 SplitPaneStyle.presentation(self) -> SplitPanePresentation
+SplitPaneStyle.resize_cursor(self) -> bool
+SplitPaneStyle.scrim(self) -> _t.Any
 SplitPaneStyle.side_background(self) -> _t.Any
 SurfaceMaterial.Glass.at_depth: _t.ClassVar[_SurfaceMaterial_Glass_atDepth]
+SystemTheme.color(self, role) -> _t.Any
+SystemTheme.dark(self) -> bool
+SystemTheme.platform(self) -> HostPlatform
+SystemTheme.rules(self) -> ComponentRules
+SystemTheme.shape(self, role) -> pythonx.compose.ui.graphics.Shape
+SystemTheme.space(self, role) -> float
+SystemTheme.system(self) -> DesignSystem
+SystemTheme.text_style(self, role) -> pythonx.compose.ui.text.TextStyle
+SystemTheme.width_class(self) -> WidthClass
+SystemTheme.window_backdrop(self) -> bool
+TALL_CAPTION: float
+TabsStyle.container(self) -> _t.Any
+TabsStyle.horizontal_padding(self) -> float
+TabsStyle.indicator(self) -> _t.Any
+TabsStyle.indicator_fills_tab(self) -> bool
+TabsStyle.indicator_height(self) -> float
+TabsStyle.indicator_shape(self) -> pythonx.compose.ui.graphics.Shape
+TabsStyle.selected_container(self) -> _t.Any
+TabsStyle.selected_content(self) -> _t.Any
+TabsStyle.selected_shape(self) -> pythonx.compose.ui.graphics.Shape
+TabsStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+TabsStyle.type_role(self) -> TypeRole
+TabsStyle.unselected_content(self) -> _t.Any
+TabsStyle.vertical_padding(self) -> float
+ToggleStyle.border(self) -> _t.Any
+ToggleStyle.border_width(self) -> float
+ToggleStyle.container(self) -> _t.Any
+ToggleStyle.container_checked(self) -> _t.Any
+ToggleStyle.disabled_alpha(self) -> float
+ToggleStyle.mark(self) -> _t.Any
+ToggleStyle.mark_unchecked(self) -> _t.Any
+ToggleStyle.shape(self) -> pythonx.compose.ui.graphics.Shape
+ToggleStyle.size(self) -> float
+ToggleStyle.thumb_size(self) -> float
+ToggleStyle.track_height(self) -> float
+ToggleStyle.track_width(self) -> float
 class BadgePlacement
 class BadgeStyle
 class ButtonStyle
 class ButtonVariant
+class CaptionSide
+class CaptionStyle
+class CaptionTitleAlignment
+class CaptionTitlePlacement
+class ChipStyle
+class ChoicePresentation
 class CodeEditorStyle
 class ColorRole
-class ControlKind
-class ControlStyle
+class ComponentRules
+class ContainerRole
+class ContainerStyle
+class ControlLook
+class ControlWidgets
+class ControlsStyle
+class DatePresentation
 class DesignSystem
 class DesignSystemId
+class DesignTheme
 class DividerStyle
-class ElevationStyle
+class DrawnControlWidgets
 class FieldStyle
+class FieldUnderline
+class FloatingActionForm
+class FloatingActionPlacement
+class FloatingActionStyle
+class HitArea
+class HostPlatform
+class IconRole
 class IconStyle
+class MaterialRole
+class MessagePlacement
+class MessageStyle
+class MixedBar
 class Motion
-class NavigationKind
+class MotionRole
+class NavigationExtent
+class NavigationIndicator
+class NavigationPresentation
 class NavigationStyle
 class OverlayKind
-class OverlayPresentation
-class OverlayStyle
-class OverscrollBehaviour
-class PickerKind
-class PickerPresentation
-class PickerStyle
+class OverlayMotion
+class PickerRules
+class PressLook
 class ProgressStyle
 class ScrollStyle
+class Severity
 class ShapeRole
+class SheetEdge
+class SheetStyle
+class SliderStyle
 class SpaceRole
-class SplitHandleStyle
+class SplitHandle
 class SplitPanePresentation
 class SplitPaneStyle
 class SurfaceMaterial
 class SurfaceMaterial.Glass
-class TabIndicator
-class TitleAlignment
+class SystemTheme
+class TabsStyle
+class TimePresentation
+class TitleBar
+class ToggleRole
+class ToggleStyle
 class TypeRole
 class UnderlineShape
 class WidthClass
+class _FieldStyle_forHeight
 class _SurfaceMaterial_Glass_atDepth
+default_code_editor_style(theme) -> CodeEditorStyle
+floating_action_floats(width_class) -> bool
+for_height(receiver, /, multiline, theme) -> FieldStyle
+minimum_hit_area(receiver, /, minimum, area, pointer_input) -> pythonx.compose.ui.Modifier
+opaque_material(role, theme) -> _t.Any
+ring_thickness(thickness, diameter) -> float

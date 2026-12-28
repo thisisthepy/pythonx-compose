@@ -337,23 +337,27 @@ class TheStubsTypeCheck(unittest.TestCase):
             from pythonx.compose.layout import fillMaxWidth
         """, "fillMaxWidth", "[attr-defined]")
 
-    def test_compose_extended_1_11_1_ext_2_surface_type_checks(self):
-        """Issues #127, #130: stubs generated from `org.thisisthepy.compose.*:1.11.1-ext.2` carry the fork's
-        Material 3 1.11.0-alpha07 declarations (`ButtonGroup`, `MaterialTheme(motion_scheme=...)`) and
-        type `BoxWithConstraintsScope.constraints` as `_Constraints`."""
+    def test_compose_extended_1_13_0_rc01_ext_3_surface_type_checks(self):
+        """Issues #127, #130, #167: stubs generated from `org.thisisthepy.compose.*:1.13.0-rc01-ext.3` carry the
+        fork's Material 3 declarations (`ButtonGroup` with its `overflow_indicator`,
+        `MaterialTheme(motion_scheme=...)`) and type `BoxWithConstraintsScope.constraints` as `_Constraints`.
+        `MaterialTheme.LocalMotionScheme` of 1.11.1-ext.2 is not in this version's stubs."""
         self.assertPasses("""
             from pythonx.compose.layout import BoxWithConstraintsScope
             from pythonx.compose.material3 import ButtonGroup, MaterialTheme, MotionScheme
-            from pythonx.compose.runtime import CompositionLocal
             from pythonx.compose.ui.unit import Constraints
 
             def check(scope: BoxWithConstraintsScope, motion: MotionScheme) -> int:
                 c = Constraints(min_width=0, max_width=100)
-                loc: CompositionLocal = MaterialTheme.LocalMotionScheme
                 MaterialTheme(motion_scheme=motion, content=lambda: None)
-                ButtonGroup(content=lambda group_scope: None)
+                ButtonGroup(overflow_indicator=lambda menu_state: None, content=lambda group_scope: None)
                 return scope.constraints.max_width + c.max_width
         """)
+        self.assertFails("""
+            from pythonx.compose.material3 import MaterialTheme
+
+            MaterialTheme.LocalMotionScheme
+        """, "LocalMotionScheme", "[attr-defined]")
 
     def test_default_and_main_coroutine_scopes_type_check(self):
         """Issue #94: `DefaultCoroutineScope` and `MainCoroutineScope` import from `pythonx.compose.runtime`."""
@@ -396,15 +400,23 @@ class TheStubsTypeCheck(unittest.TestCase):
         """Issue #54: `pythonx.compose.material3` merges `org.thisisthepy.compose.material3`
         (`Material3DesignSystem`, `material_design_system`, `MaterialButton`) in front of
         `androidx.compose.material3`, and the other design systems (`designsystem`, `breeze`,
-        `cupertino`, `deepin`, `fluent`, `gnome`, `liquidglass`) carry their `1.11.1-ext.4` stubs."""
+        `cupertino`, `deepin`, `fluent`, `gnome`, `liquidglass`) carry their `1.13.0-rc01-ext.3` stubs."""
         self.assertPasses("""
             from pythonx.compose.breeze import BreezeDesignSystem
-            from pythonx.compose.cupertino import CupertinoDesignSystem, CupertinoSurface
+            from pythonx.compose.cupertino import CupertinoDesignSystem
             from pythonx.compose.deepin import DeepinDesignSystem
-            from pythonx.compose.designsystem import ButtonVariant, ColorRole, DesignSystem, ShapeRole
+            from pythonx.compose.designsystem import (
+                ButtonVariant,
+                DesignSystem,
+                LocalDesignTheme,
+                MaterialRole,
+                ShapeRole,
+                SystemTheme,
+            )
             from pythonx.compose.fluent import FluentDesignSystem
             from pythonx.compose.gnome import GnomeDesignSystem
-            from pythonx.compose.liquidglass import CapsuleShape, ContinuousCornerShape, GlassLayer, LiquidGlass
+            from pythonx.compose.ui.graphics import Shape
+            from pythonx.compose.liquidglass import CapsuleShape, ContinuousCornerShape, GlassLayer, LiquidGlass, LiquidGlassDesignSystem
             from pythonx.compose.material3 import (
                 Material3DesignSystem,
                 MaterialButton,
@@ -412,7 +424,7 @@ class TheStubsTypeCheck(unittest.TestCase):
                 material_design_system,
             )
 
-            def check(variant: ButtonVariant, shape_role: ShapeRole, color_role: ColorRole) -> None:
+            def check(variant: ButtonVariant, shape_role: ShapeRole, material_role: MaterialRole) -> None:
                 m3: Material3DesignSystem = Material3DesignSystem.Dark
                 m3_custom: Material3DesignSystem = material_design_system(is_dark=True)
                 breeze: DesignSystem = BreezeDesignSystem.Light
@@ -424,14 +436,22 @@ class TheStubsTypeCheck(unittest.TestCase):
                 other_shape: ContinuousCornerShape = ContinuousCornerShape(12.0).inset(2.0)
                 lift: float = LiquidGlass.LIFT
                 MaterialButton(variant=variant, on_click=lambda: None, content=lambda s: Text("hi"))
-                CupertinoSurface(system=cupertino, shape=shape, content=lambda s: Text("cupertino"))
-                GlassLayer(material=cupertino.material(color_role), shape=cupertino.shape(shape_role), content=lambda s: Text("glass"))
+                glass: DesignSystem = LiquidGlassDesignSystem.Light
+                theme: SystemTheme = SystemTheme(glass)
+                button_shape: Shape = glass.rules.button(variant, theme).shape
+                LocalDesignTheme
+                GlassLayer(material=cupertino.rules.material(material_role, SystemTheme(cupertino)), shape=cupertino.shape(shape_role), content=lambda s: Text("glass"))
         """)
         self.assertFails("""
             from pythonx.compose.breeze import BreezeDesignSystem
 
             n: int = BreezeDesignSystem.Dark
         """, "BreezeDesignSystem", "[assignment]")
+        self.assertFails("""
+            from pythonx.compose.cupertino import CupertinoDesignSystem
+
+            CupertinoDesignSystem.Dark.motion
+        """, "motion", "[attr-defined]")  # since 1.13.0-rc01-ext.3 what a control looks like is in `rules`
 
 
 if __name__ == "__main__":
