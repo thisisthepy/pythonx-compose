@@ -1,4 +1,4 @@
-"""`pythonx.compose.designsystem`: the Pythonic view of `org.thisisthepy.compose.designsystem`, the shared design-system contract: the `DesignSystem` interface, `LocalDesignSystem`, and the role and style types every design system answers (`ColorRole`, `TypeRole`, `ShapeRole`, `ButtonStyle`, ...).
+"""`pythonx.compose.designsystem`: the Pythonic view of `org.thisisthepy.compose.designsystem`, the shared design-system contract: the `DesignSystem` interface, `LocalDesignTheme`, and the role and style types every design system answers (`ColorRole`, `TypeRole`, `ShapeRole`, `ButtonStyle`, ...).
 
 From the fork `compose-multiplatform-core-extended`, `extended/design-systems/core`, exposed by the
 owner's decision of 2026-11-13 (#54, #152). Served by the one rule in `pythonx/compose/_reexport.py`:

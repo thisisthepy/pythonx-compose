@@ -1,17 +1,32 @@
 # Public surface of pythonx.compose.fluent, recorded by scripts/surface.py from its committed stub.
 FluentDesignSystem.Dark: FluentDesignSystem
 FluentDesignSystem.Light: FluentDesignSystem
-FluentDesignSystem.badge(self) -> pythonx.compose.designsystem.BadgeStyle
-FluentDesignSystem.button(self, variant) -> pythonx.compose.designsystem.ButtonStyle
-FluentDesignSystem.code_editor(self) -> pythonx.compose.designsystem.CodeEditorStyle
 FluentDesignSystem.color(self, role) -> _t.Any
-FluentDesignSystem.elevation(self, elevation, base) -> pythonx.compose.designsystem.ElevationStyle
 FluentDesignSystem.id(self) -> pythonx.compose.designsystem.DesignSystemId
 FluentDesignSystem.is_dark(self) -> bool
-FluentDesignSystem.motion(self) -> pythonx.compose.designsystem.Motion
+FluentDesignSystem.rules(self) -> pythonx.compose.designsystem.ComponentRules
 FluentDesignSystem.shape(self, role) -> pythonx.compose.ui.graphics.Shape
 FluentDesignSystem.space(self, role) -> float
-FluentDesignSystem.split_pane(self, width) -> pythonx.compose.designsystem.SplitPaneStyle
 FluentDesignSystem.type(self, role) -> pythonx.compose.ui.text.TextStyle
+FluentRules.action_key_shape(theme) -> pythonx.compose.ui.graphics.Shape
+FluentRules.badge(theme) -> pythonx.compose.designsystem.BadgeStyle
+FluentRules.button(variant, theme) -> pythonx.compose.designsystem.ButtonStyle
+FluentRules.caption(theme, title_bar) -> pythonx.compose.designsystem.CaptionStyle
+FluentRules.chip(theme) -> pythonx.compose.designsystem.ChipStyle
+FluentRules.code_editor(theme) -> pythonx.compose.designsystem.CodeEditorStyle
+FluentRules.container(role, theme) -> pythonx.compose.designsystem.ContainerStyle
+FluentRules.controls(theme) -> pythonx.compose.designsystem.ControlsStyle
+FluentRules.elevation(modifier, elevation, shape, theme, tinted) -> pythonx.compose.ui.Modifier
+FluentRules.field(theme) -> pythonx.compose.designsystem.FieldStyle
+FluentRules.floating_action(width_class, theme) -> pythonx.compose.designsystem.FloatingActionStyle
+FluentRules.icon(role, theme) -> pythonx.compose.designsystem.IconStyle
+FluentRules.material(role, theme) -> pythonx.compose.designsystem.SurfaceMaterial
+FluentRules.message(theme) -> pythonx.compose.designsystem.MessageStyle
+FluentRules.motion: _t.ClassVar[pythonx.compose.designsystem.Motion]
+FluentRules.navigation(width_class, theme) -> pythonx.compose.designsystem.NavigationStyle
+FluentRules.pickers: _t.ClassVar[pythonx.compose.designsystem.PickerRules]
+FluentRules.sheet(width_class, theme) -> pythonx.compose.designsystem.SheetStyle
+FluentRules.split_pane(width_class, theme) -> pythonx.compose.designsystem.SplitPaneStyle
+FluentRules.tabs(theme) -> pythonx.compose.designsystem.TabsStyle
 class FluentDesignSystem
-fluent_surface(receiver, /, style, shape) -> pythonx.compose.ui.Modifier
+class FluentRules

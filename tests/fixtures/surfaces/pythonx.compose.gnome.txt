@@ -1,16 +1,31 @@
 # Public surface of pythonx.compose.gnome, recorded by scripts/surface.py from its committed stub.
 GnomeDesignSystem.Dark: GnomeDesignSystem
 GnomeDesignSystem.Light: GnomeDesignSystem
-GnomeDesignSystem.badge(self) -> pythonx.compose.designsystem.BadgeStyle
-GnomeDesignSystem.button(self, variant) -> pythonx.compose.designsystem.ButtonStyle
-GnomeDesignSystem.code_editor(self) -> pythonx.compose.designsystem.CodeEditorStyle
 GnomeDesignSystem.color(self, role) -> _t.Any
-GnomeDesignSystem.elevation(self, elevation, base) -> pythonx.compose.designsystem.ElevationStyle
 GnomeDesignSystem.id(self) -> pythonx.compose.designsystem.DesignSystemId
 GnomeDesignSystem.is_dark(self) -> bool
-GnomeDesignSystem.motion(self) -> pythonx.compose.designsystem.Motion
+GnomeDesignSystem.rules(self) -> pythonx.compose.designsystem.ComponentRules
 GnomeDesignSystem.shape(self, role) -> pythonx.compose.ui.graphics.Shape
 GnomeDesignSystem.space(self, role) -> float
-GnomeDesignSystem.split_pane(self, width) -> pythonx.compose.designsystem.SplitPaneStyle
 GnomeDesignSystem.type(self, role) -> pythonx.compose.ui.text.TextStyle
+GnomeRules.action_key_shape(theme) -> pythonx.compose.ui.graphics.Shape
+GnomeRules.badge(theme) -> pythonx.compose.designsystem.BadgeStyle
+GnomeRules.button(variant, theme) -> pythonx.compose.designsystem.ButtonStyle
+GnomeRules.caption(theme, title_bar) -> pythonx.compose.designsystem.CaptionStyle
+GnomeRules.chip(theme) -> pythonx.compose.designsystem.ChipStyle
+GnomeRules.code_editor(theme) -> pythonx.compose.designsystem.CodeEditorStyle
+GnomeRules.container(role, theme) -> pythonx.compose.designsystem.ContainerStyle
+GnomeRules.controls(theme) -> pythonx.compose.designsystem.ControlsStyle
+GnomeRules.elevation(modifier, elevation, shape, theme, tinted) -> pythonx.compose.ui.Modifier
+GnomeRules.field(theme) -> pythonx.compose.designsystem.FieldStyle
+GnomeRules.floating_action(width_class, theme) -> pythonx.compose.designsystem.FloatingActionStyle
+GnomeRules.icon(role, theme) -> pythonx.compose.designsystem.IconStyle
+GnomeRules.message(theme) -> pythonx.compose.designsystem.MessageStyle
+GnomeRules.motion: _t.ClassVar[pythonx.compose.designsystem.Motion]
+GnomeRules.navigation(width_class, theme) -> pythonx.compose.designsystem.NavigationStyle
+GnomeRules.pickers: _t.ClassVar[pythonx.compose.designsystem.PickerRules]
+GnomeRules.sheet(width_class, theme) -> pythonx.compose.designsystem.SheetStyle
+GnomeRules.split_pane(width_class, theme) -> pythonx.compose.designsystem.SplitPaneStyle
+GnomeRules.tabs(theme) -> pythonx.compose.designsystem.TabsStyle
 class GnomeDesignSystem
+class GnomeRules

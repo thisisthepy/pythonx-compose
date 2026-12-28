@@ -3,12 +3,14 @@ CapsuleShape: ContinuousCornerShape
 ContinuousCornerShape.bottom_end(self) -> float
 ContinuousCornerShape.bottom_start(self) -> float
 ContinuousCornerShape.create_outline(self, size, layout_direction, density) -> pythonx.compose.ui.graphics.Outline
+ContinuousCornerShape.exponent(self) -> float
 ContinuousCornerShape.inset: _t.ClassVar[_ContinuousCornerShape_inset]
 ContinuousCornerShape.top_end(self) -> float
 ContinuousCornerShape.top_start(self) -> float
-ContinuousCornerShape__Dp(all) -> ContinuousCornerShape
-ContinuousCornerShape__Dp_Dp_Dp_Dp(top_start, top_end, bottom_end, bottom_start) -> ContinuousCornerShape
+ContinuousCornerShape__Dp_Double(all, exponent=...) -> ContinuousCornerShape
+ContinuousCornerShape__Dp_Dp_Dp_Dp_Double(top_start, top_end, bottom_end, bottom_start, exponent=...) -> ContinuousCornerShape
 GLASS_EDGE_WIDTH: float
+GlassBackdrop(modifier=..., state=..., over=..., *, page) -> None
 GlassLayer(material, shape, modifier=..., backdrop=..., *, content) -> None
 LiquidGlass.DARK_TINT: _t.ClassVar[_t.Any]
 LiquidGlass.DEPTH_TINT_STEP: _t.ClassVar[float]
@@ -21,22 +23,64 @@ LiquidGlass.WINDOW_TINT_ALPHA_LIGHT: _t.ClassVar[float]
 LiquidGlass.depth_shadow(depth) -> float
 LiquidGlass.material(dark, prominence=..., *, backdrop, content, min_contrast=...) -> pythonx.compose.designsystem.SurfaceMaterial.Glass
 LiquidGlass.window_material(dark, backdrop, content, min_contrast=...) -> pythonx.compose.designsystem.SurfaceMaterial.Glass
+LiquidGlassDesignSystem.Dark: LiquidGlassDesignSystem
+LiquidGlassDesignSystem.Light: LiquidGlassDesignSystem
+LiquidGlassDesignSystem.color(self, role) -> _t.Any
+LiquidGlassDesignSystem.id(self) -> pythonx.compose.designsystem.DesignSystemId
+LiquidGlassDesignSystem.is_dark(self) -> bool
+LiquidGlassDesignSystem.rules(self) -> pythonx.compose.designsystem.ComponentRules
+LiquidGlassDesignSystem.shape(self, role) -> pythonx.compose.ui.graphics.Shape
+LiquidGlassDesignSystem.space(self, role) -> float
+LiquidGlassDesignSystem.type(self, role) -> pythonx.compose.ui.text.TextStyle
+LiquidGlassRules.action_key_shape(theme) -> pythonx.compose.ui.graphics.Shape
+LiquidGlassRules.badge(theme) -> pythonx.compose.designsystem.BadgeStyle
+LiquidGlassRules.button(variant, theme) -> pythonx.compose.designsystem.ButtonStyle
+LiquidGlassRules.caption(theme, title_bar) -> pythonx.compose.designsystem.CaptionStyle
+LiquidGlassRules.chip(theme) -> pythonx.compose.designsystem.ChipStyle
+LiquidGlassRules.code_editor(theme) -> pythonx.compose.designsystem.CodeEditorStyle
+LiquidGlassRules.color(role, dark, width_class) -> _t.Any | None
+LiquidGlassRules.container(role, theme) -> pythonx.compose.designsystem.ContainerStyle
+LiquidGlassRules.controls(theme) -> pythonx.compose.designsystem.ControlsStyle
+LiquidGlassRules.elevation(modifier, elevation, shape, theme, tinted) -> pythonx.compose.ui.Modifier
+LiquidGlassRules.field(theme) -> pythonx.compose.designsystem.FieldStyle
+LiquidGlassRules.floating_action(width_class, theme) -> pythonx.compose.designsystem.FloatingActionStyle
+LiquidGlassRules.icon(role, theme) -> pythonx.compose.designsystem.IconStyle
+LiquidGlassRules.material(role, theme) -> pythonx.compose.designsystem.SurfaceMaterial
+LiquidGlassRules.menu_entry(base, theme) -> pythonx.compose.designsystem.ButtonStyle
+LiquidGlassRules.message(theme) -> pythonx.compose.designsystem.MessageStyle
+LiquidGlassRules.motion: _t.ClassVar[pythonx.compose.designsystem.Motion]
+LiquidGlassRules.navigation(width_class, theme) -> pythonx.compose.designsystem.NavigationStyle
+LiquidGlassRules.pickers: _t.ClassVar[pythonx.compose.designsystem.PickerRules]
+LiquidGlassRules.sheet(width_class, theme) -> pythonx.compose.designsystem.SheetStyle
+LiquidGlassRules.split_pane(width_class, theme) -> pythonx.compose.designsystem.SplitPaneStyle
+LiquidGlassRules.tabs(theme) -> pythonx.compose.designsystem.TabsStyle
+LocalGlassBackdrop: pythonx.compose.runtime.ProvidableCompositionLocal
+TRAFFIC_AMBER: _t.Any
+TRAFFIC_GREEN: _t.Any
+TRAFFIC_RED: _t.Any
+apple_code_editor_style(theme) -> pythonx.compose.designsystem.CodeEditorStyle
 at_depth(receiver, /, depth) -> pythonx.compose.designsystem.SurfaceMaterial.Glass
 class ContinuousCornerShape
+class GlassBackdropState
 class GlassProminence
 class LiquidGlass
+class LiquidGlassDesignSystem
+class LiquidGlassRules
 class _ContinuousCornerShape_inset
 composite_over(top, bottom) -> _t.Any
 concentric_radius(outer, inset) -> float
 contrast_ratio(a, b) -> float
-draws_as_glass(reduce_transparency, blur_available) -> bool
+draws_as_glass(reduce_transparency, blur_available, window_active=...) -> bool
 ensure_contrast(color, against, min_ratio) -> _t.Any
 glass_backdrop(receiver, /, radius) -> pythonx.compose.ui.Modifier
-glass_blur_radius(material, reduce_transparency, blur_available) -> float
-glass_fill(material, reduce_transparency, blur_available, depth=...) -> _t.Any
+glass_blur_radius(material, reduce_transparency, blur_available, window_active=...) -> float
+glass_fill(material, reduce_transparency, blur_available, depth=..., window_active=...) -> _t.Any
 glass_lift(receiver, /, material, shape) -> pythonx.compose.ui.Modifier
 glass_surface(receiver, /, material, shape, border_width=...) -> pythonx.compose.ui.Modifier
 inset(receiver, /, inset) -> ContinuousCornerShape
 is_glass_drawn() -> bool
+lifts_off_the_page(material, overlay) -> bool
 lit_edge(highlight, shade) -> pythonx.compose.ui.graphics.Brush
+records_glass_backdrop(receiver, /, state) -> pythonx.compose.ui.Modifier
 relative_luminance(color) -> float
+remember_glass_backdrop_state() -> GlassBackdropState
