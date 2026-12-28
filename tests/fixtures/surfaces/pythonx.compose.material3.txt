@@ -815,20 +815,41 @@ LocalMinimumInteractiveComponentSize: pythonx.compose.runtime.ProvidableComposit
 LocalRippleConfiguration: pythonx.compose.runtime.ProvidableCompositionLocal
 LocalRippleThemeConfiguration: pythonx.compose.runtime.ProvidableCompositionLocal
 LocalTextStyle: pythonx.compose.runtime.ProvidableCompositionLocal
+Material3ControlWidgets.Divider(vertical, modifier, theme) -> None
+Material3ControlWidgets.ProgressIndicator(determinate, value, circular, modifier, theme, diameter, color, track_color) -> None
+Material3ControlWidgets.Slider(value, range, steps, enabled, named, on_change, modifier, theme, look) -> None
+Material3ControlWidgets.Toggle(role, checked, enabled, on_change, modifier, theme, look, indeterminate) -> None
 Material3DesignSystem.Dark: Material3DesignSystem
 Material3DesignSystem.Light: Material3DesignSystem
-Material3DesignSystem.badge(self) -> pythonx.compose.designsystem.BadgeStyle
-Material3DesignSystem.button(self, variant) -> pythonx.compose.designsystem.ButtonStyle
-Material3DesignSystem.code_editor(self) -> pythonx.compose.designsystem.CodeEditorStyle
 Material3DesignSystem.color(self, role) -> _t.Any
-Material3DesignSystem.elevation(self, elevation, base) -> pythonx.compose.designsystem.ElevationStyle
 Material3DesignSystem.id(self) -> pythonx.compose.designsystem.DesignSystemId
 Material3DesignSystem.is_dark(self) -> bool
-Material3DesignSystem.motion(self) -> pythonx.compose.designsystem.Motion
+Material3DesignSystem.rules(self) -> pythonx.compose.designsystem.ComponentRules
 Material3DesignSystem.shape(self, role) -> pythonx.compose.ui.graphics.Shape
 Material3DesignSystem.space(self, role) -> float
-Material3DesignSystem.split_pane(self, width) -> pythonx.compose.designsystem.SplitPaneStyle
 Material3DesignSystem.type(self, role) -> pythonx.compose.ui.text.TextStyle
+Material3Rules.action_key_shape(theme) -> pythonx.compose.ui.graphics.Shape
+Material3Rules.badge(theme) -> pythonx.compose.designsystem.BadgeStyle
+Material3Rules.button(variant, theme) -> pythonx.compose.designsystem.ButtonStyle
+Material3Rules.caption(theme, title_bar) -> pythonx.compose.designsystem.CaptionStyle
+Material3Rules.chip(theme) -> pythonx.compose.designsystem.ChipStyle
+Material3Rules.code_editor(theme) -> pythonx.compose.designsystem.CodeEditorStyle
+Material3Rules.container(role, theme) -> pythonx.compose.designsystem.ContainerStyle
+Material3Rules.control_widgets: _t.ClassVar[pythonx.compose.designsystem.ControlWidgets]
+Material3Rules.controls(theme) -> pythonx.compose.designsystem.ControlsStyle
+Material3Rules.elevation(modifier, elevation, shape, theme, tinted) -> pythonx.compose.ui.Modifier
+Material3Rules.field(theme) -> pythonx.compose.designsystem.FieldStyle
+Material3Rules.floating_action(width_class, theme) -> pythonx.compose.designsystem.FloatingActionStyle
+Material3Rules.icon(role, theme) -> pythonx.compose.designsystem.IconStyle
+Material3Rules.material(role, theme) -> pythonx.compose.designsystem.SurfaceMaterial
+Material3Rules.message(theme) -> pythonx.compose.designsystem.MessageStyle
+Material3Rules.motion: _t.ClassVar[pythonx.compose.designsystem.Motion]
+Material3Rules.navigation(width_class, theme) -> pythonx.compose.designsystem.NavigationStyle
+Material3Rules.pickers: _t.ClassVar[pythonx.compose.designsystem.PickerRules]
+Material3Rules.press(theme) -> pythonx.compose.designsystem.PressLook
+Material3Rules.sheet(width_class, theme) -> pythonx.compose.designsystem.SheetStyle
+Material3Rules.split_pane(width_class, theme) -> pythonx.compose.designsystem.SplitPaneStyle
+Material3Rules.tabs(theme) -> pythonx.compose.designsystem.TabsStyle
 MaterialButton(variant, on_click, modifier=..., enabled=..., *, content) -> None
 MaterialExpressiveTheme(color_scheme=..., motion_scheme=..., shapes=..., typography=..., *, content) -> None
 MaterialShapes.Arch: _t.ClassVar[_t.Any]
@@ -2026,7 +2047,9 @@ class ListItemDefaults
 class ListItemElevation
 class ListItemShapes
 class LoadingIndicatorDefaults
+class Material3ControlWidgets
 class Material3DesignSystem
+class Material3Rules
 class MaterialShapes
 class MenuAnchorPosition
 class MenuDefaults

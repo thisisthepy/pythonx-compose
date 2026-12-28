@@ -1,20 +1,32 @@
 # Public surface of pythonx.compose.cupertino, recorded by scripts/surface.py from its committed stub.
 CupertinoDesignSystem.Dark: CupertinoDesignSystem
 CupertinoDesignSystem.Light: CupertinoDesignSystem
-CupertinoDesignSystem.badge(self) -> pythonx.compose.designsystem.BadgeStyle
-CupertinoDesignSystem.button(self, variant) -> pythonx.compose.designsystem.ButtonStyle
-CupertinoDesignSystem.code_editor(self) -> pythonx.compose.designsystem.CodeEditorStyle
 CupertinoDesignSystem.color(self, role) -> _t.Any
-CupertinoDesignSystem.elevation(self, elevation, base) -> pythonx.compose.designsystem.ElevationStyle
 CupertinoDesignSystem.id(self) -> pythonx.compose.designsystem.DesignSystemId
 CupertinoDesignSystem.is_dark(self) -> bool
-CupertinoDesignSystem.material(self, role) -> pythonx.compose.designsystem.SurfaceMaterial
-CupertinoDesignSystem.motion(self) -> pythonx.compose.designsystem.Motion
+CupertinoDesignSystem.rules(self) -> pythonx.compose.designsystem.ComponentRules
 CupertinoDesignSystem.shape(self, role) -> pythonx.compose.ui.graphics.Shape
 CupertinoDesignSystem.space(self, role) -> float
-CupertinoDesignSystem.split_pane(self, width) -> pythonx.compose.designsystem.SplitPaneStyle
 CupertinoDesignSystem.type(self, role) -> pythonx.compose.ui.text.TextStyle
-CupertinoSurface(system, shape, modifier=..., role=..., elevation=..., backdrop=..., *, content) -> None
+CupertinoRules.action_key_shape(theme) -> pythonx.compose.ui.graphics.Shape
+CupertinoRules.badge(theme) -> pythonx.compose.designsystem.BadgeStyle
+CupertinoRules.button(variant, theme) -> pythonx.compose.designsystem.ButtonStyle
+CupertinoRules.caption(theme, title_bar) -> pythonx.compose.designsystem.CaptionStyle
+CupertinoRules.chip(theme) -> pythonx.compose.designsystem.ChipStyle
+CupertinoRules.code_editor(theme) -> pythonx.compose.designsystem.CodeEditorStyle
+CupertinoRules.container(role, theme) -> pythonx.compose.designsystem.ContainerStyle
+CupertinoRules.controls(theme) -> pythonx.compose.designsystem.ControlsStyle
+CupertinoRules.elevation(modifier, elevation, shape, theme, tinted) -> pythonx.compose.ui.Modifier
+CupertinoRules.field(theme) -> pythonx.compose.designsystem.FieldStyle
+CupertinoRules.floating_action(width_class, theme) -> pythonx.compose.designsystem.FloatingActionStyle
+CupertinoRules.icon(role, theme) -> pythonx.compose.designsystem.IconStyle
+CupertinoRules.material(role, theme) -> pythonx.compose.designsystem.SurfaceMaterial
+CupertinoRules.message(theme) -> pythonx.compose.designsystem.MessageStyle
+CupertinoRules.motion: _t.ClassVar[pythonx.compose.designsystem.Motion]
+CupertinoRules.navigation(width_class, theme) -> pythonx.compose.designsystem.NavigationStyle
+CupertinoRules.pickers: _t.ClassVar[pythonx.compose.designsystem.PickerRules]
+CupertinoRules.sheet(width_class, theme) -> pythonx.compose.designsystem.SheetStyle
+CupertinoRules.split_pane(width_class, theme) -> pythonx.compose.designsystem.SplitPaneStyle
+CupertinoRules.tabs(theme) -> pythonx.compose.designsystem.TabsStyle
 class CupertinoDesignSystem
-cupertino_inset_surface(receiver, /, material, shape, inset) -> pythonx.compose.ui.Modifier
-cupertino_shadow(receiver, /, style, shape) -> pythonx.compose.ui.Modifier
+class CupertinoRules

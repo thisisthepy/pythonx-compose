@@ -53,7 +53,7 @@
 
 # The fork's design systems (`compose-multiplatform-core-extended`, `extended/design-systems`), one
 # module each under its Kotlin package's last segment (owner, 2026-11-13, #54), on the shared contract
-# `designsystem` (`DesignSystem`, `LocalDesignSystem`, the role enums). Not on Maven Central yet, so the
+# `designsystem` (`DesignSystem`, `LocalDesignTheme`, the role enums). Not on Maven Central yet, so the
 # binder serves none of them and their stubs are empty until it does.
 "pythonx.compose.designsystem" = "org.thisisthepy.compose.designsystem"
 "pythonx.compose.breeze"       = "org.thisisthepy.compose.breeze"
